@@ -1,0 +1,35 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Let \(X\) be a separable real Banach space, and let \(X_+\subset X\) be a closed convex cone satisfying
+
+\[
+X_+\cap(-X_+)=\{0\}.
+\]
+
+Define \(x\le y\) by \(y-x\in X_+\). Suppose that every increasing sequence in \(X\) which is bounded above in this order has a supremum in \(X\).
+
+Must every such sequence converge in norm to its supremum? That is, does
+
+\[
+x_1\le x_2\le\cdots\le u,\qquad u\in X,
+\]
+
+always imply
+
+\[
+\left\|x_n-\sup_{k\ge1}x_k\right\|\longrightarrow0?
+\]
+
+Equivalently, can normality of the cone be removed from Theorem 3.1 of the source? A cone is normal if there exists a finite constant \(M\) such that
+
+\[
+0\le x\le y\quad\Longrightarrow\quad\|x\|\le M\|y\|.
+\]
+
+Neither normality nor a vector-lattice structure is assumed here, and the cone is not required to generate \(X\).
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

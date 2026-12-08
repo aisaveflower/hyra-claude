@@ -1,0 +1,25 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+For $n\ge 2$ and $1\le k\le n$, a Boolean function $f:\{0,1\}^n\to\{0,1\}$ is a $k$-junta if it depends on at most $k$ coordinates. Its distance from this property is
+
+$$
+\operatorname{dist}(f,\mathcal J_k)=\min_{g\in\mathcal J_k}\Pr_{x\sim U_n}[f(x)\ne g(x)],
+$$
+
+where $U_n$ is uniform on $\{0,1\}^n$.
+
+Use the following finite-state query model. From its current state a randomized tester chooses a distribution on a query $x\in\{0,1\}^n$, receives $f(x)$, and updates its state using the current state, $x$, and $f(x)$. All information retained between queries, including any query counter and retained random bits, counts toward its memory. The transient query string is not charged to persistent memory; there is no bound on computation within a transition. The tester must enter an accepting or rejecting absorbing state within its query bound.
+
+Do there exist absolute constants $A,B,C>0$ and such testers, for every $n,k$, with at most $A k\log_2 n$ bits of persistent memory and at most
+
+$$
+2^{Bk}n^C
+$$
+
+queries, accepting every $k$-junta with probability at least $2/3$ and rejecting every $f$ with $\operatorname{dist}(f,\mathcal J_k)\ge 1/100$ with probability at least $2/3$? The exponent $C$ must be independent of $k$.
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

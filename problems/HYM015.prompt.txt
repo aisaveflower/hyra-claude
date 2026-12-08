@@ -1,0 +1,11 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Consider finite partitions of a rectangle into rectangular tiles with positive side lengths and pairwise disjoint interiors. Require all tiles to have the same perimeter and pairwise different areas; equivalently, for rectangles with a common perimeter, require the tiles to be pairwise noncongruent.
+
+Is there an absolute upper bound on the number of tiles in such a partition, independent of the outer rectangle and the common perimeter? Or can such partitions have arbitrarily many tiles?
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

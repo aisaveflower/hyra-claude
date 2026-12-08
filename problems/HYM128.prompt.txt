@@ -1,0 +1,25 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Let $G=(V,E)$ be an arbitrary finite simple undirected graph on $n\ge2$ vertices. Every edge has a nonnegative integer weight represented using at most $c_0\log_2(n+2)$ bits, for a fixed constant $c_0$. Edges and their weights form an arbitrary-order insertion-only stream, which can be scanned repeatedly. A matching consists of pairwise vertex-disjoint edges; let $\mathrm{OPT}$ be the maximum total matching weight.
+
+Design a uniform algorithm which, for every such graph and every rational $0<\varepsilon<1/2$, returns a matching $M$ satisfying
+
+$$
+w(M)\ge(1-\varepsilon)\mathrm{OPT}
+$$
+
+with probability at least $2/3$, while using at most $C\varepsilon^{-a}$ passes and
+
+$$
+C n\varepsilon^{-b}\log_2(n+2)\quad\text{bits of working memory}
+$$
+
+for absolute constants $a,b,C>0$ (allowed to depend on the fixed input convention $c_0$). Require total computation polynomial in the input size and $1/\varepsilon$.
+
+All state counts toward memory, including retained edges, identifiers, random seeds, auxiliary certificates, and any stored output matching. There is no uncharged external storage. The pass bound must be independent of $n$: factors $\log n$ and $\log W$, where $W$ is the maximum edge weight, cannot be hidden in it.
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

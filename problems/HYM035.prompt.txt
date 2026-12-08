@@ -1,0 +1,36 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Let \((M,I,\omega,\theta)\) be a compact locally conformally Kähler manifold: \(I\) is an integrable complex structure, \(\omega\) is a positive real \((1,1)\)-form, and its real Lee form \(\theta\) satisfies
+
+\[
+d\theta=0,\qquad d\omega=\theta\wedge\omega\]
+
+Define the twisted differential and its complex conjugate by
+
+\[
+d_\theta=d-\theta\wedge,\qquad d_\theta^c=I\,d_\theta\,I^{-1},
+\]
+
+with the complex-structure action on differential forms and the \(d^c\) convention of the source.
+
+Suppose that there exists a smooth real-valued function \(\varphi\) on \(M\) with
+
+\[
+\omega=d_\theta d_\theta^c\varphi.
+\]
+
+Must there exist a smooth function \(\psi:M\to\mathbb R_{>0}\) such that
+
+\[
+\omega=d_\theta d_\theta^c\psi?
+\]
+
+Both \(\omega\) and \(\theta\) must remain fixed; replacing \(\omega\) by a different LCK form does not answer the question.
+
+For the action of \(I\) on differential forms and the \(d^c\) convention, use Liviu Ornea and Misha Verbitsky, *Principles of Locally Conformally Kähler Geometry*, arXiv:2208.07188v6, §12.3.4, pp. 171–172. The question is Question 47.10, p. 673, in the same version: https://arxiv.org/pdf/2208.07188v6.
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

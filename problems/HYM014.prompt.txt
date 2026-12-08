@@ -1,0 +1,15 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Determine the smallest integer \(N\ge2\) for which a rectangle can be partitioned into \(N\) rectangular tiles with pairwise disjoint interiors such that:
+
+- the outer rectangle and every tile have positive integer side lengths;
+- all tiles have the same perimeter;
+- no two tiles are congruent, including after a rotation.
+
+In particular, can such a nontrivial tiling use fewer than seven tiles, or is seven the minimum?
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

@@ -1,0 +1,22 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Let \(K=-K\subset\mathbb R^2\) be a convex body with nonempty interior. Let \(\{x_i+K\}_{i=1}^n\) be a totally separable packing: the translates have pairwise disjoint interiors, and every pair can be separated by a line avoiding the interiors of all packing members. Set \(X=\{x_1,\ldots,x_n\}\).
+
+Let \(\Pi\) be a permissible closed polygonal curve with vertices in \(X\), and assume that \(X\subseteq\Pi^*\). Here permissible means a vertexwise limit of simple closed polygons with the same number of listed vertices; \(\Pi^*\) is the curve together with its interior, interpreted through the limiting interiors of those simple polygons as in the source.
+
+Let \(\square(K)\) be a minimum-area parallelogram circumscribed about \(K\). Let \(M_K(\Pi)\) be the polygonal length measured in the norm with unit ball \(K\), counting each edge along the listed traversal.
+
+Characterize all equality cases in
+
+\[
+\frac{\operatorname{area}(\Pi^*)}{\operatorname{area}(\square(K))}
++\frac{M_K(\Pi)}4+1\ge n.
+\]
+
+The convention for permissible polygons and their limiting interiors is Definition 2 and Remark 1 of Károly Bezdek and Zsolt Lángi, *Bounds for totally separable translative packings in the plane*, arXiv:1710.06886v1, §1; the equality question is Problem 1 in §7: https://arxiv.org/pdf/1710.06886v1.
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

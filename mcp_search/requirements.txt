@@ -1,0 +1,6 @@
+mcp>=2.2.0
+httpx>=0.28
+beautifulsoup4>=4.15
+html2text>=2025.4.15
+tiktoken>=0.14
+pypdf>=6.18

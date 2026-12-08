@@ -1,0 +1,13 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+For a strict partition \(\lambda=(\lambda_1>\cdots>\lambda_r>0)\), its shifted diagram has \(\lambda_i\) boxes in row \(i\), starting in column \(i\). A standard shifted Young tableau of shape \(\lambda\) fills these boxes with \(1,\ldots,|\lambda|\), each used once, with entries increasing along every row and column.
+
+Form a rooted tree whose vertices are all such tableaux, together with the empty tableau as the root. The parent of a nonempty tableau is obtained by deleting the box containing its largest entry.
+
+After forgetting the tableau labels of the vertices and retaining only the rooted-tree structure, is every automorphism of this tree the identity? Here an automorphism is a bijection on the vertices that preserves the root and adjacency.
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

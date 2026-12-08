@@ -1,0 +1,29 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Let \(x=(x_n)_{n\ge1}\) be a sequence of positive real numbers with \(\sum_{n=1}^\infty x_n<\infty\). Define its achievement set and representation-count function by
+
+\[
+E(x)=\left\{\sum_{n=1}^{\infty}\varepsilon_nx_n:
+\varepsilon_n\in\{0,1\}\right\},
+\]
+
+\[
+F_x(t)=\#\left\{\varepsilon\in\{0,1\}^{\mathbb N}:
+\sum_{n=1}^{\infty}\varepsilon_nx_n=t\right\},\qquad t\in E(x).
+\]
+
+Does there exist such a sequence \(x\) for which
+
+\[
+F_x(t)<\infty\qquad\text{for every }t\in E(x),
+\qquad
+\sup_{t\in E(x)}F_x(t)=\infty?
+\]
+
+Thus every subsum must have finitely many representations, while these finite counts are unbounded. Both countably infinite and continuum-sized sets of representations are excluded.
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

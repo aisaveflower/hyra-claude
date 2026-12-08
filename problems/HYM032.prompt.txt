@@ -1,0 +1,25 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+For a planar convex body \(K\), meaning a compact convex subset of \(\mathbb R^2\) with nonempty interior, and a point \(p\in\mathbb R^2\), define its directed point X-ray by
+
+\[
+D_pK(u)=\int_0^1\mathbb 1_K(p+tu)\,dt,
+\qquad u\in S^1.
+\]
+
+This records the length of the intersection with each ray issuing from \(p\), retaining the distinction between \(u\) and \(-u\).
+
+Let \(p_1,p_2\) be distinct points such that the entire line through them is disjoint from \(K\). Is \(K\) determined among planar convex bodies by \(D_{p_1}K\) and \(D_{p_2}K\)? Explicitly, if another planar convex body \(L\) satisfies
+
+\[
+D_{p_j}L(u)=D_{p_j}K(u)
+\quad\text{for almost every }u\in S^1,\qquad j=1,2,
+\]
+
+must \(L=K\)?
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

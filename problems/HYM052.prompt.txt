@@ -1,0 +1,39 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Let \(K\subset\mathbb C\) be compact with positive logarithmic capacity, and let \(\Omega\) be the unbounded component of \(\mathbb C\setminus K\). Write \(g_\Omega(\cdot,\infty)\) for the Green function with pole at infinity. For \(r>1\), define the equipotential curve
+
+\[
+L_r=\{z\in\Omega:g_\Omega(z,\infty)=\log r\}.
+\]
+
+Choose the analytic germ at infinity
+
+\[
+\phi(z)=cz+c_0+c_{-1}z^{-1}+\cdots,
+\qquad c=\operatorname{cap}(K)^{-1}>0,
+\qquad \log|\phi(z)|=g_\Omega(z,\infty)
+\]
+
+near infinity. Let \(\widehat F_n\) be \(c^{-n}\) times the polynomial part of the Laurent expansion of \(\phi^n\), so that \(\widehat F_n\) is monic of degree \(n\).
+
+For a compact set \(A\subset\mathbb C\) with infinitely many points, let \(T_{n,A}\) be its monic degree-\(n\) Chebyshev polynomial, minimizing the supremum norm on \(A\) among monic complex polynomials of degree \(n\).
+
+For a fixed integer \(n\ge1\), does
+
+\[
+T_{n,K}=\widehat F_n
+\]
+
+imply
+
+\[
+T_{n,L_r}=\widehat F_n\qquad\text{for every }r>1?
+\]
+
+Only the germ of \(\phi\) at infinity is needed to define \(\widehat F_n\); it may be multivalued when continued throughout \(\Omega\).
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

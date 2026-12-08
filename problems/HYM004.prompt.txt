@@ -1,0 +1,17 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+A covering system is a finite family of residue classes
+
+\[
+a_i+m_i\mathbb Z,\qquad 1\le i\le r,
+\]
+
+whose union is \(\mathbb Z\), where the moduli \(m_i\) are positive integers. It is distinct if the moduli are pairwise distinct.
+
+Prove or disprove that every distinct covering system with smallest modulus \(6\) has largest modulus at least \(168\).
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

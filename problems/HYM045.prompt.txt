@@ -1,0 +1,36 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+For real parameters \(a,b\ge0\) and an integer \(n\ge1\), define
+
+\[
+W_n(a,b)=2^n\min_{\substack{p\in\mathbb R[t]\text{ monic}\\\deg p=n}}
+\max_{-1\le t\le1}(1-t)^a(1+t)^b|p(t)|.
+\]
+
+Here monic means that the leading coefficient is one, and a weight factor with exponent zero is interpreted as one, including at the endpoints.
+
+Prove or disprove that, whenever
+
+\[
+\left(a-\frac14\right)^2+\left(b-\frac14\right)^2>\frac{1.184}{8},
+\]
+
+the sequence satisfies
+
+\[
+W_{n+1}(a,b)\le W_n(a,b)\qquad\text{for every integer }n\ge1,
+\]
+
+with
+
+\[
+\lim_{n\to\infty}W_n(a,b)=2^{1-a-b}.
+\]
+
+The numerical constant \(1.184\) is part of the original conjecture.
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

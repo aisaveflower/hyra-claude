@@ -1,0 +1,26 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+A locally conformally Kähler (LCK) metric on a complex manifold \((M,J)\) is a Hermitian metric \(g\) whose fundamental two-form \(\omega(X,Y)=g(JX,Y)\) satisfies
+
+\[
+d\omega=\theta\wedge\omega,\qquad d\theta=0,
+\]
+
+for a real one-form \(\theta\), called the Lee form. Let \(\nabla\) be the Levi-Civita connection of \(g\).
+
+The metric is **pluricanonical** if \((\nabla\theta)^{1,1}=0\). Explicitly, since \(d\theta=0\), the tensor \(\nabla\theta\) is symmetric, and this condition means
+
+\[
+(\nabla_X\theta)(Y)+(\nabla_{JX}\theta)(JY)=0
+\qquad\text{for all tangent vectors }X,Y.
+\]
+
+The metric is **Vaisman** if \(\nabla\theta=0\).
+
+Does there exist a pluricanonical, non-Vaisman LCK metric on a noncompact complex manifold? Thus the required example must satisfy \((\nabla\theta)^{1,1}=0\) but \(\nabla\theta\ne0\). The complex structure must be integrable; completeness of the metric is not required.
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

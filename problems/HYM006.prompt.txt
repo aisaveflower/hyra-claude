@@ -1,0 +1,34 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Let \(K=\mathbb Q(\sqrt D)\), where \(D>1\) is a squarefree integer, and let \(\mathcal O_K\) be its ring of integers. Write \(\gamma'\) for the conjugate of \(\gamma\in K\).
+
+An element of \(\mathcal O_K\) is totally positive if it is positive under both real embeddings of \(K\). A totally positive element is additively indecomposable if it cannot be written as a sum of two totally positive elements of \(\mathcal O_K\). Two elements are associated if they differ by multiplication by a unit of \(\mathcal O_K\).
+
+Choose totally positive, additively indecomposable elements \(\alpha,\alpha'\in\mathcal O_K\). Assume that \(\beta\) is associated with neither \(\alpha\) nor \(\alpha'\), and that, for every \(\eta\in\mathcal O_K\),
+
+\[
+\beta\notin\{\alpha\eta^2,\alpha'\eta^2\},\eta\notin\{\beta\eta^2,\beta'\eta^2\}.
+\]
+
+For rational integers \(m,n\), define
+
+\[
+Q_1(x,y)=\alpha x^2+2mxy+\alpha'y^2,\qquad
+Q_2(x,y)=\beta x^2+2nxy+\beta'y^2,
+\]
+
+and assume that both forms are positive definite under each real embedding of \(K\).
+
+Can such forms ever be equivalent over \(\mathcal O_K\)? Equivalently, can there exist a matrix
+
+\[
+U=\begin{pmatrix}u&v\\w&z\end{pmatrix}\in\mathrm{GL}_2(\mathcal O_K)
+\]
+
+such that \(Q_1(x,y)=Q_2(ux+vy,wx+zy)\) identically?
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

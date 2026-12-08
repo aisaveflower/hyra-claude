@@ -1,0 +1,27 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Let \(G\) be a nilpotent Lie group equipped with a left-invariant hypercomplex structure \((I,J,K)\). Thus \(I,J,K\) are integrable complex structures on \(G\), invariant under left translations, satisfying
+
+\[
+I^2=J^2=K^2=-\mathrm{Id},\qquad IJ=K=-JI.
+\]
+
+The **Obata connection** is the unique torsion-free connection \(\nabla\) preserving all three structures:
+
+\[
+\nabla I=\nabla J=\nabla K=0.
+\]
+
+Is the holonomy Lie algebra of \(\nabla\) always abelian? Equivalently, if \(\mathfrak{hol}_e(\nabla)\subseteq\operatorname{End}(T_eG)\) denotes the holonomy algebra at the identity, must
+
+\[
+[A,B]=0\qquad\text{for all }A,B\in\mathfrak{hol}_e(\nabla)?
+\]
+
+There is no restriction on the nilpotency class of \(G\). The question concerns the holonomy algebra, not necessarily the full holonomy group.
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

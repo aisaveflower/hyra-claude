@@ -1,0 +1,30 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Let \(n\ge3\) be an integer, let \(\alpha,\beta>0\), and let \(f_0,\ldots,f_n>0\) satisfy the strict log-concavity inequalities
+
+\[
+f_k^2>f_{k-1}f_{k+1},\qquad 1\le k\le n-1.
+\]
+
+Using the rising factorial
+
+\[
+(z)_0=1,\qquad (z)_k=z(z+1)\cdots(z+k-1)\quad(k\ge1),
+\]
+
+define
+
+\[
+Q_n^{\alpha,\beta}(z)
+=\sum_{k=0}^{n}\binom{n}{k}f_kf_{n-k}
+\left[(z+\alpha)_k(z+\beta)_{n-k}
+-(z+\alpha+\beta)_k(z)_{n-k}\right].
+\]
+
+Is the coefficient of \(z^j\) in \(Q_n^{\alpha,\beta}(z)\) strictly positive for every \(j=0,1,\ldots,n-2\)? The shifts \(\alpha,\beta\) may be arbitrary positive real numbers.
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

@@ -1,0 +1,12 @@
+# Core: the MCP server (MCPServer API requires mcp >= 2.2)
+mcp>=2.2.0
+
+# Web tools (search/open/find/visit)
+httpx>=0.28
+beautifulsoup4>=4.15
+html2text>=2025.4.15
+tiktoken>=0.14
+pypdf>=6.18
+
+# Optional: only for `python -m mcp_search.library warm/grow` query generation
+openai>=1.0

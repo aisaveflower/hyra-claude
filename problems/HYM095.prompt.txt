@@ -1,0 +1,29 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+For an integer \(k\ge1\), let \(R_{4k}=\mathbb Z/(4k)\mathbb Z\) with the dihedral quandle operation
+
+\[
+i*j=2j-i\pmod{4k}.
+\]
+
+Let \(\mathbb Z[R_{4k}]\) be the free abelian group on basis elements \(u_i\), indexed by \(i\in R_{4k}\), equipped with the bilinear multiplication determined by
+
+\[
+u_i u_j=u_{2j-i},
+\]
+
+where indices are taken modulo \(4k\). This multiplication is not assumed associative.
+
+Determine the group
+
+\[
+\operatorname{Aut}_{\mathbb Z\text{-alg}}\bigl(\mathbb Z[R_{4k}]\bigr)
+\]
+
+for arbitrary \(k\): describe all invertible \(\mathbb Z\)-linear maps preserving this multiplication and their group structure under composition. Such maps need not permute the displayed basis. The question asks for a general description, not just the case \(k=1\).
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

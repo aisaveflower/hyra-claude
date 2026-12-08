@@ -1,0 +1,19 @@
+{
+ "variant": "claude-code",
+ "problem_id": "HYM001",
+ "model": "glm-5.4[1m]",
+ "status": "ok",
+ "submitted_answer": true,
+ "duration_seconds": 1701.5,
+ "model_calls": 195,
+ "tool_calls": 281,
+ "subagents": 3,
+ "tokens": {
+  "prompt": 151967,
+  "completion": 88130,
+  "reasoning": 0
+ },
+ "flash": "glm-5.3-flash[1m]",
+ "session_id": "a0324bd4-bd1e-4f7a-85e0-9a97f0c57a00",
+ "finished_at": "2026-12-08T13:45:32"
+}

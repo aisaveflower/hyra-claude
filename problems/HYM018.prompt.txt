@@ -1,0 +1,17 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Let \(M\subset\mathbb R^2\) be an origin-symmetric convex disk with nonempty interior, and let \(\|\cdot\|_M\) be the norm whose unit ball is \(M\). For \(p,q\in\mathbb R^2\) satisfying \(\|p-q\|_M=1\), define
+
+\[
+L_M(p,q)=\frac12\operatorname{perim}_M\bigl((p+M)\cap(q+M)\bigr),
+\]
+
+where \(\operatorname{perim}_M\) is the length of the boundary measured in the norm \(\|\cdot\|_M\).
+
+Classify the disks \(M\) for which \(L_M(p,q)\) is independent of the choice of \(p,q\) subject to \(\|p-q\|_M=1\). Is this property equivalent to the existence of an invertible affine image of \(M\) with sixfold rotational symmetry, that is, invariant under rotation through \(\pi/3\) about its center?
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

@@ -1,0 +1,44 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Let \(n\ge2\) be an integer, let \(q\in\mathbb R\), and let \(\mu\) be a nonzero finite even Borel measure on \(S^{n-1}\). Evenness means that \(\mu(\eta)=\mu(-\eta)\) for every Borel set \(\eta\subseteq S^{n-1}\).
+
+An origin-symmetric convex body \(K\subset\mathbb R^n\) is a compact convex set with nonempty interior satisfying \(K=-K\); in particular, the origin lies in its interior. Its radial function is
+
+\[
+\rho_K(u)=\max\{t\ge0:tu\in K\},\qquad u\in S^{n-1}.
+\]
+
+For a Borel set \(\eta\subseteq S^{n-1}\), let \(\alpha_K^*(\eta)\) be its reverse radial Gauss image: the set of radial directions \(u\) for which the boundary point \(\rho_K(u)u\) has an outer unit normal in \(\eta\). Define the \(q\)-th dual curvature measure by
+
+\[
+\widetilde C_q(K,\eta)
+=\frac1n\int_{\alpha_K^*(\eta)}\rho_K(u)^q\,du,
+\]
+
+where \(du\) is the usual spherical surface measure, not normalized to have total mass one.
+
+Assume that
+
+\[
+\widetilde C_q(K,\cdot)=\mu
+\]
+
+has an origin-symmetric convex body solution.
+
+**1. Universal uniqueness.** For each dimension \(n\ge2\), determine all real indices \(q\) for which this solution is necessarily unique for every such \(\mu\).
+
+**2. Failure of uniqueness.** For indices at which universal uniqueness fails, does there exist an admissible measure \(\mu\) with two distinct origin-symmetric convex body solutions \(K,L\), so that
+
+\[
+\widetilde C_q(K,\cdot)=\widetilde C_q(L,\cdot)=\mu?
+\]
+
+**3. Endpoint classification.** At \(q=0\) and \(q=n\), characterize all pairs of origin-symmetric convex bodies \(K,L\) having the same dual curvature measure.
+
+Here admissible means that at least one origin-symmetric convex body solution exists. Uniqueness means literal equality of bodies, not equality modulo dilation or another transformation. No smoothness or absolute-continuity assumption on the measure is imposed.
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

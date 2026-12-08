@@ -1,0 +1,22 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+For a nonempty compact set \(K\subset\mathbb R\), define its center of distances by
+
+\[
+\mathcal D(K)=\{a\ge0:\text{for every }t\in K\text{ there exists }u\in K
+\text{ with }|t-u|=a\}.
+\]
+
+Given any compact set \(C\subset[0,\infty)\) with \(0\in C\), does there exist a nonempty compact set \(K\subset\mathbb R\) such that
+
+\[
+\mathcal D(K)=C?
+\]
+
+The realizing set \(K\), not only the prescribed center of distances \(C\), must be compact.
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

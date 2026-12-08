@@ -1,0 +1,21 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Let
+
+\[
+K=\mathbb Q(\sqrt2,\sqrt7),
+\]
+
+and let \(\mathcal O_K\) be its ring of integers. For a commutative ring \(R\), its Pythagoras number \(\mathcal P(R)\) is the least positive integer \(r\) such that every element of \(R\) that is a finite sum of squares in \(R\) can be written as a sum of at most \(r\) squares in \(R\); set \(\mathcal P(R)=\infty\) if no such bound exists.
+
+Prove or disprove that
+
+\[
+\mathcal P(\mathcal O_K)=4.
+\]
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

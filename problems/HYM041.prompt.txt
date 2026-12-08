@@ -1,0 +1,19 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Let \(P\) be a regular Euclidean dodecagon. Form the doubled polygon \(D(P)\) by taking two identical copies of \(P\) and identifying corresponding boundary points. Equip \(D(P)\) with its intrinsic length metric. It is a topological two-sphere, flat away from the cone points corresponding to the polygon's vertices.
+
+A **bifocal graph** has two vertices \(v_1,v_2\), one loop based at each vertex, and one edge joining the vertices. Each vertex has degree three, counting the two ends of its loop separately.
+
+Does \(D(P)\) admit an embedded geodesic net modeled on this graph? Every edge must be geodesic away from its graph endpoints, the graph must be embedded without crossings other than its prescribed incidences, and at each vertex the three unit outgoing tangent vectors must sum to zero:
+
+\[
+u_1+u_2+u_3=0.
+\]
+
+Equivalently, the three incident directions at each vertex must make pairwise angles of \(2\pi/3\).
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

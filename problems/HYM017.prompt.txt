@@ -1,0 +1,32 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+For origin-symmetric convex bodies \(K,L\subset\mathbb R^2\), use the multiplicative Banach–Mazur distance
+
+\[
+\delta_{BM}(K,L)=\inf\{\lambda\ge1:A(K)\subseteq L\subseteq\lambda A(K),\ A\text{ invertible linear}\}.
+\]
+
+Let \(P_n\) be a regular \(n\)-gon centered at the origin. Prove or disprove the following two identities, for every integer \(j\ge1\):
+
+**(a) Regular \((8j+2)\)-gons:**
+
+\[
+\delta_{BM}(P_4,P_{8j+2})
+=\frac12\sec\!\left(\frac{2j\pi}{8j+2}\right)
++\cos\!\left(\frac{2j\pi}{8j+2}\right).
+\]
+
+**(b) Regular \((8j+6)\)-gons:**
+
+\[
+\delta_{BM}(P_4,P_{8j+6})
+=\sin\!\left(\frac{(2j+2)\pi}{8j+6}\right)
+\csc\!\left(\frac{(4j+2)\pi}{8j+6}\right)
++\cos\!\left(\frac{(2j+2)\pi}{8j+6}\right).
+\]
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.

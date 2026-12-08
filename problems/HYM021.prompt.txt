@@ -1,0 +1,22 @@
+Solve the following problem completely. State and cite any external results you use, and verify that their hypotheses are satisfied.
+
+## Problem
+
+Let \(n\ge2\), let \(u,v\in\mathbb R^n\) be distinct, and put
+
+\[
+G=\mathbb R^n\setminus[u,v],
+\]
+
+where \([u,v]\) is the closed line segment joining \(u\) and \(v\). For \(x\in G\), let \(d_G(x)=\operatorname{dist}(x,\partial G)\), measured in the Euclidean metric. For \(c>0\), define
+
+\[
+h_{G,c}(x,y)=\log\!\left(1+\frac{c|x-y|}{\sqrt{d_G(x)d_G(y)}}\right),
+\qquad x,y\in G.
+\]
+
+Prove or disprove that \(h_{G,c}\) is a metric on \(G\) if and only if \(c\ge1\), for every such segment and every \(n\ge2\).
+
+Partial progress does not count. Please try your best and make a breakthrough. You need to first search the literature extensively to identify potentially useful results, without restricting yourself to the original area.
+
+Write the complete final solution to /workspace/proof.md and reproduce it in the final response.
