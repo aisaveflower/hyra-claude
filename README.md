@@ -2,7 +2,7 @@
 
 **A reproduction of the Claude Code harness inside Hyra — Tencent Hunyuan's automated research
 system — for the Hy4 model's HYM140 runs. Uses the locally installed Claude Code v2.1.269 and
-deepseek flash 、GLM 5.4 . Recommended models: OpenAI or DeepSeek flash. GLM 5.4 is a bit unstable in practice — it often gets
+deepseek-flash . Recommended models: gpt5.6/6.2 or deepseek-flash. GLM 5.4 is a bit unstable in practice — it often gets
 stuck in endless thinking loops, ignores the prompt, and refuses to dispatch subagents.**
 
 > These are ongoing, open-ended research questions. They remain unsolved and should not be
@@ -37,7 +37,8 @@ repository uses “the Hy4 Claude Code harness” only as shorthand for that run
 
 **Model used in this reproduction: GLM 5.4, not Hy4.** Hy4 weights/API were not used. The main
 agent runs on `glm-5.4[1m]` and the cheap subagents on `glm-5.3-flash[1m]`; every result reported
-in this repository was produced by those models.
+in this repository was produced by those models.Recommended models: gpt5.6/6.2 or deepseek-flash. GLM 5.4 is a bit unstable in practice — it often gets
+stuck in endless thinking loops, ignores the prompt, and refuses to dispatch subagents.
 
 ## What the original system is
 
