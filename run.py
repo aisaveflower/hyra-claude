@@ -82,15 +82,34 @@ TASK_HARNESS = """# Task list
 - The reminder that lists the current tasks may be stale: read the task list rather than trusting it."""
 
 # The reference's main agent delegated when it paid off (two literature agents and an auditor on
-# HYM001), but not on every problem (HYM031 and four others ran with no subagent at all).  GLM 5.4
-# knows the Agent tool exists but tends to do the work itself; this policy only reminds it that
-# delegation is an option, and leaves the decision to the model.  It is on by default only for
-# glm-5.4 (the package model this policy is for) and off for other models.
-DELEGATION_POLICY = """# Delegation
+# HYM001), but not on every problem (HYM031 and four others ran with no subagent at all).  This
+# local variant makes delegation mandatory: at least one literature sweep and one adversarial
+# audit, at the model's chosen moment, so the GLM 5.4 subagent tracks are always exercised.
+DELEGATION_POLICY = """# Delegation (mandatory)
 - The Agent tool launches a subagent that does not see your context and returns only its final report; several Agent calls issued in one turn run in parallel.
-- Delegating is optional: decide from the problem whether it pays off. A genuinely broad literature search can be split between two or three general-purpose subagents; a proposed proof can be sent to one adversarial auditor. A short, direct problem is usually faster done yourself.
-- Weigh how much independent literature there is, whether the work splits cleanly, and whether a second pair of eyes on the proof would catch something you might miss. Do not delegate just to delegate.
-- When you do delegate, write a self-contained brief (the subagent does not see this conversation); for a broad literature subagent you may pass model: sonnet to use a cheaper model."""
+- You MUST use subagents at least twice during this run:
+  1. a broad literature search delegated to one or two general-purpose subagents (different query families and source types), and
+  2. an adversarial auditor subagent that checks the proof for gaps, hidden hypotheses and counterexamples before you submit.
+- Time the delegations as the original workflow does: delegate when there is a concrete, self-contained brief and the work naturally splits. Do not delegate before such a brief exists, but do not finish the run without the required subagent work.
+- Write a self-contained brief for each subagent: the exact question, what you already know, the sources or claims to verify, and the output you need. The subagent does not see this conversation.
+- Do not skip delegation because the problem looks short or because you can do the work yourself; the harness requires subagent tracks. Add more subagents if the problem splits further.
+- Use the default subagent model (leave model unset) or model: sonnet; both route to the configured subagent model."""
+
+# Sent as the new user turn when --resume continues an interrupted session.  The original problem
+# prompt is already in the session history, so this only re-establishes the interrupted state.
+RESUME_PROMPT = """Continue the problem from where the previous run was interrupted.
+
+The previous turn ended because the model API returned HTTP 402 (insufficient balance) while two
+background literature subagents were still running; their results were lost. The session, the task
+list and the workspace (including refs/) are preserved.
+
+Do this first:
+1. Review what you already established and what is still missing (TaskList and the workspace files).
+2. Re-delegate or redo the interrupted literature work with Agent subagents; keep the required
+   subagent tracks (the harness requires them).
+3. Continue the mathematical work and finish with a complete proof.md.
+
+Do not restart from scratch, and do not re-open or re-verify sources you already checked."""
 
 # The reference reads primary sources: 100 open / 46 find / 29 visit on HYM001, 140/70/18 on
 # HYM002.  GLM 5.4 tends to call visit (one LLM extraction) and skip open/find; this reminder makes
@@ -173,6 +192,9 @@ def prepare(out, problem, model, flash, autocompact, library, library_db="", pre
         "CLAUDE_CODE_ALWAYS_ENABLE_EFFORT": "1",
         "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
         "CLAUDE_CODE_AUTO_COMPACT_WINDOW": str(autocompact),
+        # Background Agent calls must not be cut off 600 s after the main turn ends; the run's own
+        # --max-minutes deadline bounds the whole process instead.
+        "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS": os.environ.get("HY4_BG_WAIT_CEILING_MS", "0"),
         # The GLM endpoint intermittently returns HTTP 500; the stock client retries 10 times with
         # exponential backoff (~9 min) and a foreground subagent can sit in that loop forever.
         # Fail fast instead, and put a ceiling on a single API request.
@@ -349,6 +371,8 @@ def main():
     ap.add_argument("--no-page-cache", action="store_true")
     ap.add_argument("--no-compare", action="store_true")
     ap.add_argument("--skip-done", action="store_true")
+    ap.add_argument("--resume", default="",
+                    help="resume an existing session id found under --out/claude-config")
     a = ap.parse_args()
     if not CLAUDE_EXE or not os.path.isfile(CLAUDE_EXE):
         raise SystemExit("claude executable not found; set CLAUDE_EXE to the native claude.exe")
@@ -362,8 +386,11 @@ def main():
         log("%s already has a trajectory; skipped" % pid)
         return
     os.makedirs(out, exist_ok=True)
-    prompt = open(os.path.join(ROOT, "problems", pid + ".prompt.txt"), encoding="utf-8").read()
-    prompt = rewrite_prompt(prompt)
+    if a.resume:
+        prompt = RESUME_PROMPT
+    else:
+        prompt = open(os.path.join(ROOT, "problems", pid + ".prompt.txt"), encoding="utf-8").read()
+        prompt = rewrite_prompt(prompt)
     cache = a.search_cache or os.path.join(ROOT, "library", "search_cache", pid + ".json")
     if a.no_search_cache or not os.path.isfile(cache):
         cache = ""
@@ -374,7 +401,7 @@ def main():
                            "" if a.no_library else a.library,
                            "" if a.no_library else a.library_db,
                            a.prefer if not a.no_library else "", cache, pcache)
-    session_id = str(uuid.uuid4())
+    session_id = a.resume or str(uuid.uuid4())
     cmd = [CLAUDE_EXE, "-p", prompt,
            "--model", a.model,
            "--permission-mode", "bypassPermissions",
@@ -387,8 +414,11 @@ def main():
            "--autocompact", str(a.autocompact),
            "--output-format", "stream-json",
            "--verbose",
-           "--name", "hy4-" + pid,
-           "--session-id", session_id]
+           "--name", "hy4-" + pid]
+    if a.resume:
+        cmd += ["--resume", a.resume]
+    else:
+        cmd += ["--session-id", session_id]
     extra = []
     if not a.no_task_prompt:
         extra.append(TASK_HARNESS)
@@ -400,15 +430,17 @@ def main():
         extra.append(LEAN_POLICY)
     if extra:
         cmd += ["--append-system-prompt", "\n\n".join(extra)]
-    log("running %s (model %s, flash %s, %d min, search cache %s, page cache %s)" % (
-        pid, a.model, a.flash, a.max_minutes, "on" if cache else "off", "on" if pcache else "off"))
+    log("running %s%s (model %s, flash %s, %d min, search cache %s, page cache %s)" % (
+        pid, " [resume %s]" % a.resume if a.resume else "",
+        a.model, a.flash, a.max_minutes, "on" if cache else "off", "on" if pcache else "off"))
     t0 = time.time()
-    stream = open(os.path.join(out, "stream.jsonl"), "w", encoding="utf-8")
-    err = open(os.path.join(out, "run.log"), "w", encoding="utf-8")
+    stream_path = os.path.join(out, "stream_resume.jsonl" if a.resume else "stream.jsonl")
+    stream = open(stream_path, "w", encoding="utf-8")
+    err = open(os.path.join(out, "run.log"), "a" if a.resume else "w", encoding="utf-8")
     proc = subprocess.Popen(cmd, cwd=ws, env=env, stdout=stream, stderr=err,
                             stdin=subprocess.DEVNULL)
     status = wait_with_watchdog(
-        proc, os.path.join(out, "stream.jsonl"),
+        proc, stream_path,
         deadline=t0 + a.max_minutes * 60,
         stall_seconds=max(0.0, a.agent_stall_minutes * 60) if a.agent_stall_minutes else 0)
     try:
@@ -424,7 +456,7 @@ def main():
     # The final text and token usage from the stream's result line.
     final, usage = "", {}
     try:
-        for line in open(os.path.join(out, "stream.jsonl"), encoding="utf-8", errors="replace"):
+        for line in open(stream_path, encoding="utf-8", errors="replace"):
             try:
                 d = json.loads(line)
             except Exception:
@@ -472,6 +504,7 @@ def main():
     meta.update({"variant": "claude-code", "problem_id": pid, "model": a.model, "flash": a.flash,
                  "status": status, "submitted_answer": submitted,
                  "duration_seconds": round(duration, 1), "session_id": session_id,
+                 "resumed_from": a.resume or None,
                  "finished_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
                  "lean": lean_result,
                  "tokens": meta.get("tokens") or {"prompt": usage.get("input_tokens", 0),
